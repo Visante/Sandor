@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bakacs BAU — Trockenbau & Deckenmontage in München</title>
+<meta name="description" content="Bakacs BAU: Trockenbau-Meisterbetrieb in München. Trennwände, abgehängte Decken, Schallschutz. Festpreis, termintreu, besenrein übergeben." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Inter','system-ui','sans-serif'] },
+      colors: {
+        pine: { 50:'#f0f7f4', 100:'#dbeee5', 200:'#b9ddcd', 300:'#8ac4ad', 400:'#57a488', 500:'#36876b', 600:'#266c55', 700:'#1f5645', 800:'#1b4538', 900:'#173a30', 950:'#0c2019' },
+      }
+    } }
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  ::selection { background: #1f5645; color: #fff; }
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .faq-item.open .faq-body { grid-template-rows: 1fr; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-body > div { overflow: hidden; }
+  .photo-bg { background-size: cover; background-position: center; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  /* subtiles Grid-Muster im Hintergrund (Bauzeichnung-Anmutung) */
+  .blueprint {
+    background-image:
+      linear-gradient(rgba(23,58,48,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,58,48,.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
+
+<!-- ── Top-Leiste ────────────────────────────────────────────── -->
+<div class="hidden bg-pine-950 text-pine-100 sm:block">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
+    <div class="flex items-center gap-5">
+      <span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-pine-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +49 ___ ___ ___</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-pine-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> info@bakacs-bau.de</span>
+    </div>
+    <div class="flex items-center gap-2 text-pine-200"><svg class="h-3.5 w-3.5 text-pine-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mo–Fr 7:00–18:00 · München & Umgebung</div>
+  </div>
+</div>
+
+<!-- ── Navigation (floating) ─────────────────────────────────── -->
+<header id="nav" class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md transition-shadow">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-slate-900">
+      <span class="grid h-9 w-9 place-items-center rounded-md bg-pine-700 text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+      <span>BAKACS<span class="text-pine-600"> BAU</span></span>
+    </a>
+    <nav class="hidden items-center gap-8 lg:flex">
+      <a href="#leistungen" class="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-pine-700">Leistungen</a>
+      <a href="#ablauf" class="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-pine-700">Ablauf</a>
+      <a href="#projekte" class="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-pine-700">Projekte</a>
+      <a href="#referenzen" class="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-pine-700">Referenzen</a>
+      <a href="#faq" class="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-pine-700">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+49000000000" class="hidden text-sm font-semibold text-pine-700 hover:text-pine-800 md:inline-block">+49 ___ ___</a>
+      <a href="#kontakt" class="hidden cursor-pointer rounded-md bg-pine-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-pine-800 sm:inline-block">Angebot anfordern</a>
+      <button id="burger" class="cursor-pointer text-slate-900 lg:hidden" aria-label="Menü öffnen"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 lg:hidden">
+    <nav class="flex flex-col gap-1">
+      <a href="#leistungen" class="rounded-md px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-100">Leistungen</a>
+      <a href="#ablauf" class="rounded-md px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-100">Ablauf</a>
+      <a href="#projekte" class="rounded-md px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-100">Projekte</a>
+      <a href="#referenzen" class="rounded-md px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-100">Referenzen</a>
+      <a href="#faq" class="rounded-md px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-100">FAQ</a>
+      <a href="#kontakt" class="mt-2 rounded-md bg-pine-700 px-3 py-3 text-center text-base font-semibold text-white">Angebot anfordern</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero (split, strukturiert) ────────────────────────────── -->
+<section id="top" class="blueprint relative overflow-hidden border-b border-slate-200 bg-stone-50">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+    <div class="reveal in">
+      <span class="inline-flex items-center gap-2 rounded-full border border-pine-200 bg-pine-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-pine-700">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        Trockenbau-Meisterbetrieb · München
+      </span>
+      <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+        Trockenbau, der<br /><span class="text-pine-700">sitzt — auf den Millimeter.</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+        Trennwände, abgehängte Decken und Schallschutz in München. Festpreis nach Aufmaß, termintreu ausgeführt und besenrein übergeben.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#kontakt" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-pine-700 px-7 py-3.5 text-base font-semibold text-white transition-colors duration-200 hover:bg-pine-800">
+          Kostenloses Festpreis-Angebot
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+        <a href="#projekte" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-slate-700 transition-colors duration-200 hover:border-pine-400 hover:text-pine-700">
+          Projekte ansehen
+        </a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-7">
+        <div><dt class="text-2xl font-extrabold text-pine-700 sm:text-3xl">15+</dt><dd class="mt-0.5 text-xs font-medium text-slate-500">Jahre Erfahrung</dd></div>
+        <div><dt class="text-2xl font-extrabold text-pine-700 sm:text-3xl">500+</dt><dd class="mt-0.5 text-xs font-medium text-slate-500">Projekte</dd></div>
+        <div><dt class="text-2xl font-extrabold text-pine-700 sm:text-3xl">100%</dt><dd class="mt-0.5 text-xs font-medium text-slate-500">Termintreue</dd></div>
+      </dl>
+    </div>
+    <div class="reveal in">
+      <div class="relative">
+        <div class="aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 shadow-xl">
+          <img id="hero-img" alt="Trockenbau-Innenausbau, verspachtelte Wände in München" class="h-full w-full object-cover" />
+        </div>
+        <!-- schwebende Karte -->
+        <div class="absolute -bottom-5 -left-5 hidden rounded-xl border border-slate-200 bg-white p-4 shadow-lg sm:block">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-pine-100 text-pine-700"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Festpreis-Garantie</div>
+              <div class="text-xs text-slate-500">keine versteckten Kosten</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Vertrauensleiste ──────────────────────────────────────── -->
+<section class="border-b border-slate-200 bg-white">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 sm:grid-cols-4">
+    <div class="flex items-center gap-3 reveal"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="text-sm font-semibold text-slate-700">Meisterbetrieb</span></div>
+    <div class="flex items-center gap-3 reveal"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="text-sm font-semibold text-slate-700">Termintreue</span></div>
+    <div class="flex items-center gap-3 reveal"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></span><span class="text-sm font-semibold text-slate-700">Saubere Ausführung</span></div>
+    <div class="flex items-center gap-3 reveal"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></span><span class="text-sm font-semibold text-slate-700">Festpreis</span></div>
+  </div>
+</section>
+
+<!-- ── Leistungen ────────────────────────────────────────────── -->
+<section id="leistungen" class="bg-stone-50">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+    <div class="mb-12 max-w-2xl reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-pine-700">Leistungen</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Unser Handwerk</h2>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600">Schwerpunkt Trockenbau und Decken — vom Aufmaß bis zur spachtelfertigen Übergabe. Alles aus einer Hand, ein Ansprechpartner.</p>
+    </div>
+    <div id="services-grid" class="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ── Ablauf ────────────────────────────────────────────────── -->
+<section id="ablauf" class="bg-pine-950">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+    <div class="mb-14 max-w-2xl reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-pine-300">Ablauf</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">In vier Schritten zur fertigen Wand</h2>
+      <p class="mt-4 text-lg leading-relaxed text-pine-100/80">Klarer Prozess, klare Kommunikation. Sie wissen jederzeit, woran Sie sind.</p>
+    </div>
+    <div id="steps-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ── Projekte / Galerie ────────────────────────────────────── -->
+<section id="projekte" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+    <div class="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between reveal">
+      <div>
+        <span class="text-sm font-bold uppercase tracking-widest text-pine-700">Projekte</span>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Ausgewählte Arbeiten</h2>
+      </div>
+      <p class="max-w-sm text-sm text-slate-600">Ein Auszug aus unseren Baustellen. Klicken Sie ein Bild für die Großansicht an.</p>
+    </div>
+    <div id="gallery-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></div>
+    <p class="mt-6 text-xs text-slate-400">Platzhalterbilder — bitte durch eigene Baustellenfotos ersetzen.</p>
+  </div>
+</section>
+
+<!-- ── Referenzen ────────────────────────────────────────────── -->
+<section id="referenzen" class="bg-stone-50">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+    <div class="mb-12 max-w-2xl reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-pine-700">Referenzen</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Was Kunden sagen</h2>
+    </div>
+    <div id="reviews-grid" class="grid gap-6 md:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ── FAQ + Kontakt nebeneinander ───────────────────────────── -->
+<section id="faq" class="bg-white">
+  <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 sm:py-24 lg:grid-cols-[1fr_1.1fr]">
+    <div class="reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-pine-700">FAQ</span>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Häufige Fragen</h2>
+      <div id="faq-list" class="mt-8"></div>
+    </div>
+
+    <!-- Kontaktformular -->
+    <div id="kontakt" class="reveal">
+      <div class="rounded-2xl border border-slate-200 bg-stone-50 p-6 shadow-sm sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">Angebot anfordern</h2>
+        <p class="mt-2 text-sm text-slate-600">Kurz das Projekt beschreiben — wir melden uns mit einem unverbindlichen Festpreis.</p>
+        <div class="mt-6 grid gap-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="f-name" class="mb-1.5 block text-sm font-medium text-slate-700">Name</label>
+              <input id="f-name" type="text" class="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-pine-600 focus:ring-2 focus:ring-pine-200" placeholder="Ihr Name" />
+            </div>
+            <div>
+              <label for="f-phone" class="mb-1.5 block text-sm font-medium text-slate-700">Telefon</label>
+              <input id="f-phone" type="tel" class="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-pine-600 focus:ring-2 focus:ring-pine-200" placeholder="+49 …" />
+            </div>
+          </div>
+          <div>
+            <label for="f-service" class="mb-1.5 block text-sm font-medium text-slate-700">Leistung</label>
+            <select id="f-service" class="w-full cursor-pointer rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-pine-600 focus:ring-2 focus:ring-pine-200">
+              <option>Trockenbau / Trennwände</option>
+              <option>Abgehängte Decke</option>
+              <option>Schall- / Brandschutz</option>
+              <option>Wärmedämmung (innen)</option>
+              <option>Spachteln Q1–Q4</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-msg" class="mb-1.5 block text-sm font-medium text-slate-700">Projekt kurz beschreiben</label>
+            <textarea id="f-msg" rows="4" class="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-pine-600 focus:ring-2 focus:ring-pine-200" placeholder="z. B. Trennwand 20 m², Altbau, Bj. 1960 …"></textarea>
+          </div>
+          <button id="f-send" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-pine-700 px-6 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-pine-800">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+            Anfrage senden
+          </button>
+          <p class="text-center text-xs text-slate-400">Öffnet Ihr E-Mail-Programm mit vorausgefüllter Nachricht.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Lightbox ──────────────────────────────────────────────── -->
+<div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/92 p-4" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <button id="lb-close" class="absolute right-5 top-5 cursor-pointer text-white/80 transition-colors hover:text-white" aria-label="Schließen"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <button id="lb-prev" class="absolute left-3 cursor-pointer text-white/70 transition-colors hover:text-white sm:left-6" aria-label="Zurück"><svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <figure class="max-h-[88svh] max-w-4xl text-center">
+    <img id="lb-img" src="" alt="" class="mx-auto max-h-[80svh] rounded-lg object-contain" />
+    <figcaption id="lb-cap" class="mt-3 text-sm text-slate-300"></figcaption>
+  </figure>
+  <button id="lb-next" class="absolute right-3 cursor-pointer text-white/70 transition-colors hover:text-white sm:right-6" aria-label="Weiter"><svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="bg-pine-950 text-pine-100">
+  <div class="mx-auto max-w-7xl px-6 py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5 font-extrabold text-white">
+          <span class="grid h-9 w-9 place-items-center rounded-md bg-pine-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+          BAKACS<span class="text-pine-400"> BAU</span>
+        </div>
+        <p class="mt-4 max-w-sm text-sm text-pine-200/80">Trockenbau-Meisterbetrieb in München. Trennwände, abgehängte Decken und Schallschutz — sauber, termintreu, zum Festpreis.</p>
+      </div>
+      <div>
+        <div class="mb-3 text-sm font-bold text-white">Navigation</div>
+        <ul class="space-y-2 text-sm text-pine-200/80">
+          <li><a href="#leistungen" class="hover:text-white">Leistungen</a></li>
+          <li><a href="#ablauf" class="hover:text-white">Ablauf</a></li>
+          <li><a href="#projekte" class="hover:text-white">Projekte</a></li>
+          <li><a href="#kontakt" class="hover:text-white">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mb-3 text-sm font-bold text-white">Kontakt & Recht</div>
+        <ul class="space-y-2 text-sm text-pine-200/80">
+          <li>+49 ___ ___ ___</li>
+          <li>info@bakacs-bau.de</li>
+          <li><a href="#" class="hover:text-white">Impressum</a></li>
+          <li><a href="#" class="hover:text-white">Datenschutz</a></li>
+        </ul>
+        <p class="mt-3 text-xs text-pine-200/50">Impressum & Datenschutz in DE Pflicht — bitte ergänzen.</p>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-pine-800 pt-6 sm:flex-row">
+      <p id="copy" class="text-sm text-pine-200/60"></p>
+      <p class="text-xs text-pine-200/40">Platzhalter (Kontakt, Fotos) bitte ersetzen</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  /* ── Bilder (Unsplash, frei nutzbar) ──────────────────────── */
+  const U = (id,w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||1200}&q=72`;
+  const SRC = (q,sig) => `https://source.unsplash.com/featured/800x800/?${encodeURIComponent(q)}&sig=${sig}`;
+  document.getElementById("hero-img").src = U("1770838772868-4bd5ec67863c", 1100);
+
+  /* ── Leistungen (mit Richtpreisen) ────────────────────────── */
+  const ICON = {
+    wall:'<path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v6"/><path d="M15 9v6"/><path d="M9 15v6"/>',
+    ceiling:'<path d="M3 3h18"/><path d="M5 3v4"/><path d="M9 3v4"/><path d="M13 3v4"/><path d="M17 3v4"/><path d="M21 3v4"/><rect x="3" y="7" width="18" height="14" rx="1"/>',
+    sound:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    thermo:'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+    roller:'<rect width="14" height="6" x="5" y="3" rx="1"/><path d="M19 6h2v4h-9"/><path d="M12 14v7"/><rect width="6" height="4" x="9" y="14" rx="1"/>',
+    door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.562Z"/>',
+  };
+  const SERVICES = [
+    { icon:'wall', title:"Trockenbau & Trennwände", text:"Metallständerwände und Vorsatzschalen, millimetergenau aufgestellt und beplankt.", price:"ab 45 €/m²" },
+    { icon:'ceiling', title:"Abgehängte Decken", text:"Glatte oder gegliederte Decken inkl. Aussparungen für Spots und Technik.", price:"ab 39 €/m²" },
+    { icon:'sound', title:"Schall- & Brandschutz", text:"Geprüfte Systeme für ruhige Räume und Sicherheit nach Vorgabe.", price:"auf Anfrage" },
+    { icon:'thermo', title:"Innendämmung", text:"Wärmedämmung sauber eingebaut, wärmebrückenarm und fachgerecht.", price:"ab 49 €/m²" },
+    { icon:'roller', title:"Spachteln Q1–Q4", text:"Oberflächen bis Q4 — bereit für Tapete, Putz oder Anstrich.", price:"ab 12 €/m²" },
+    { icon:'door', title:"Revisionen & Details", text:"Schächte, Nischen, Revisionsklappen und saubere Anschlüsse an Bestand.", price:"auf Anfrage" },
+  ];
+  document.getElementById("services-grid").innerHTML = SERVICES.map(s => `
+    <article class="group bg-white p-7 transition-colors duration-200 hover:bg-pine-50">
+      <span class="grid h-12 w-12 place-items-center rounded-lg bg-pine-100 text-pine-700"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[s.icon]}</svg></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">${s.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">${s.text}</p>
+      <div class="mt-4 inline-flex items-center rounded-full bg-pine-100 px-3 py-1 text-xs font-semibold text-pine-800">${s.price}</div>
+    </article>`).join("");
+
+  /* ── Ablauf ───────────────────────────────────────────────── */
+  const STEPS = [
+    { n:"01", title:"Anfrage", text:"Sie schildern Ihr Projekt — telefonisch oder über das Formular." },
+    { n:"02", title:"Aufmaß & Festpreis", text:"Termin vor Ort, danach ein transparentes Festpreisangebot." },
+    { n:"03", title:"Ausführung", text:"Saubere, staubarme Montage nach Zeitplan — zuverlässig werktags." },
+    { n:"04", title:"Übergabe", text:"Besenreine Abnahme, spachtelfertig oder fertig zum Anstrich." },
+  ];
+  document.getElementById("steps-grid").innerHTML = STEPS.map(s => `
+    <div class="reveal rounded-xl border border-pine-800 bg-pine-900/50 p-6">
+      <span class="text-3xl font-extrabold text-pine-400">${s.n}</span>
+      <h3 class="mt-4 text-lg font-bold text-white">${s.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-pine-100/75">${s.text}</p>
+    </div>`).join("");
+
+  /* ── Galerie ──────────────────────────────────────────────── */
+  const GALLERY = [
+    { src: U("1770838772868-4bd5ec67863c",900), cap:"Innenausbau · Trennwände" },
+    { src: U("1512207736890-6ffed8a84e8d",900), cap:"Baustelle · Rohbau" },
+    { src: SRC("drywall,construction",21), cap:"Trockenbau · Montage" },
+    { src: SRC("plasterboard,interior",22), cap:"Beplankung · Detail" },
+    { src: SRC("ceiling,construction",23), cap:"Decke · Unterkonstruktion" },
+    { src: SRC("renovation,interior",24), cap:"Sanierung · Innenraum" },
+    { src: SRC("construction,tools",25), cap:"Werkzeug · Handwerk" },
+    { src: SRC("modern,interior,wall",26), cap:"Fertige Oberfläche" },
+  ];
+  document.getElementById("gallery-grid").innerHTML = GALLERY.map((g,i) => `
+    <button class="gallery-item reveal group relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-slate-200" data-i="${i}" aria-label="Bild öffnen: ${g.cap}">
+      <div class="photo-bg absolute inset-0 transition-transform duration-500 group-hover:scale-105" style="background-image:url('${g.src}')"></div>
+      <div class="absolute inset-0 bg-pine-950/0 transition-colors duration-200 group-hover:bg-pine-950/35"></div>
+      <div class="absolute inset-x-0 bottom-0 translate-y-1 p-2.5 text-left opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+        <span class="text-xs font-semibold text-white drop-shadow">${g.cap}</span>
+      </div>
+    </button>`).join("");
+
+  /* ── Referenzen ───────────────────────────────────────────── */
+  const star = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>';
+  const REVIEWS = [
+    { name:"Familie K., München", role:"Altbau-Sanierung", text:"Termine auf den Tag eingehalten, die Wände perfekt gerade. Sauberer geht es kaum." },
+    { name:"Architekturbüro S.", role:"Bürofläche, 240 m²", text:"Zuverlässiger Partner für Trockenbau. Mitdenkend, präzise, jederzeit ansprechbar." },
+    { name:"R. Bauer, Grünwald", role:"Abgehängte Decke", text:"Die Deckenmontage inkl. Spots sieht aus wie aus dem Katalog. Klare Empfehlung." },
+  ];
+  document.getElementById("reviews-grid").innerHTML = REVIEWS.map(r => `
+    <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm reveal">
+      <div class="flex gap-0.5 text-pine-600">${star.repeat(5)}</div>
+      <blockquote class="mt-4 flex-1 text-base leading-relaxed text-slate-700">„${r.text}“</blockquote>
+      <figcaption class="mt-5 border-t border-slate-200 pt-4">
+        <div class="font-bold text-slate-900">${r.name}</div>
+        <div class="text-sm text-slate-500">${r.role}</div>
+      </figcaption>
+    </figure>`).join("");
+
+  /* ── FAQ ──────────────────────────────────────────────────── */
+  const FAQ = [
+    { q:"Arbeiten Sie auch in bewohnten Räumen?", a:"Ja. Wir arbeiten staubarm, decken sorgfältig ab und halten die Bereiche sauber — auf Wunsch in Abschnitten, damit Sie wohnen bleiben können." },
+    { q:"Wie schnell bekomme ich ein Angebot?", a:"Nach dem Aufmaß vor Ort in der Regel innerhalb weniger Tage — als transparentes Festpreisangebot ohne versteckte Kosten." },
+    { q:"Welche Spachtelqualität liefern Sie?", a:"Je nach Wunsch von Q1 bis Q4. Für sichtbare Flächen unter Streiflicht empfehlen wir Q3–Q4." },
+    { q:"Übernehmen Sie Schall- und Brandschutz?", a:"Ja, mit geprüften Systemen nach den jeweiligen Anforderungen Ihres Projekts." },
+    { q:"In welchem Umkreis sind Sie tätig?", a:"München und Umgebung. Größere Projekte auch darüber hinaus — sprechen Sie uns an." },
+  ];
+  document.getElementById("faq-list").innerHTML = FAQ.map((f,i) => `
+    <div class="faq-item border-b border-slate-200 ${i===0?'open':''}">
+      <button class="faq-toggle flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-colors duration-200 hover:text-pine-700">
+        <span class="text-base font-semibold text-slate-900">${f.q}</span>
+        <svg class="faq-chevron h-5 w-5 shrink-0 text-pine-600 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body"><div><p class="pb-5 text-sm leading-relaxed text-slate-600">${f.a}</p></div></div>
+    </div>`).join("");
+  document.querySelectorAll(".faq-item").forEach(item => {
+    item.querySelector(".faq-toggle").addEventListener("click", () => {
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(x => x.classList.remove("open"));
+      if(!wasOpen) item.classList.add("open");
+    });
+  });
+
+  /* ── Lightbox ─────────────────────────────────────────────── */
+  const lb=document.getElementById("lightbox"), lbImg=document.getElementById("lb-img"), lbCap=document.getElementById("lb-cap");
+  let lbIndex=0;
+  function openLb(i){ lbIndex=(i+GALLERY.length)%GALLERY.length; lbImg.src=GALLERY[lbIndex].src; lbImg.alt=GALLERY[lbIndex].cap; lbCap.textContent=GALLERY[lbIndex].cap; lb.classList.remove("hidden"); lb.classList.add("flex"); document.body.style.overflow="hidden"; }
+  function closeLb(){ lb.classList.add("hidden"); lb.classList.remove("flex"); document.body.style.overflow=""; }
+  document.querySelectorAll(".gallery-item").forEach(b=>b.addEventListener("click",()=>openLb(+b.dataset.i)));
+  document.getElementById("lb-close").addEventListener("click",closeLb);
+  document.getElementById("lb-next").addEventListener("click",()=>openLb(lbIndex+1));
+  document.getElementById("lb-prev").addEventListener("click",()=>openLb(lbIndex-1));
+  lb.addEventListener("click",e=>{ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown",e=>{ if(lb.classList.contains("hidden"))return; if(e.key==="Escape")closeLb(); if(e.key==="ArrowRight")openLb(lbIndex+1); if(e.key==="ArrowLeft")openLb(lbIndex-1); });
+
+  /* ── Kontaktformular → mailto ─────────────────────────────── */
+  document.getElementById("f-send").addEventListener("click",()=>{
+    const n=document.getElementById("f-name").value||"—";
+    const p=document.getElementById("f-phone").value||"—";
+    const s=document.getElementById("f-service").value;
+    const m=document.getElementById("f-msg").value||"—";
+    const body=encodeURIComponent(`Name: ${n}\nTelefon: ${p}\nLeistung: ${s}\n\nProjekt:\n${m}`);
+    window.location.href=`mailto:info@bakacs-bau.de?subject=${encodeURIComponent("Anfrage über Website — "+s)}&body=${body}`;
+  });
+
+  /* ── Reveal beim Scrollen ─────────────────────────────────── */
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:0.12});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  } else { document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")); }
+
+  /* ── Footer-Jahr ──────────────────────────────────────────── */
+  document.getElementById("copy").textContent="© "+new Date().getFullYear()+" Bakacs BAU. Alle Rechte vorbehalten.";
+
+  /* ── Mobiles Menü ─────────────────────────────────────────── */
+  const burger=document.getElementById("burger"), menu=document.getElementById("mobile-menu");
+  burger.addEventListener("click",()=>menu.classList.toggle("hidden"));
+  menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.add("hidden")));
+
+  /* ── Schatten der Navbar beim Scrollen ────────────────────── */
+  const nav=document.getElementById("nav");
+  const onScroll=()=>{ if(window.scrollY>10) nav.classList.add("shadow-md"); else nav.classList.remove("shadow-md"); };
+  window.addEventListener("scroll",onScroll); onScroll();
+
+  if(window.lucide&&lucide.createIcons) lucide.createIcons();
+</script>
+</body>
+</html>
